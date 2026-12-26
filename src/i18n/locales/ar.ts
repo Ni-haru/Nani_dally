@@ -1,0 +1,100 @@
+import type { Translation } from './en';
+
+export const ar: Translation = {
+  tabs: {
+    home: 'الرئيسية',
+    expenses: 'المصاريف',
+    clients: 'الزبونات',
+    creations: 'أعمالي',
+    reports: 'التقارير',
+  },
+  common: {
+    add: 'إضافة',
+    back: 'رجوع',
+    cancel: 'إلغاء',
+    close: 'إغلاق',
+    clear: 'مسح',
+    save: 'حفظ',
+    saved: 'تم الحفظ',
+    loading: 'لحظة من فضلك…',
+    retry: 'إعادة المحاولة',
+    currency: 'درهم',
+    chooseDate: 'اختيار التاريخ',
+    previousMonth: 'الشهر السابق',
+    nextMonth: 'الشهر التالي',
+    today: 'اليوم',
+  },
+  home: {
+    welcome: 'أهلاً وسهلاً',
+    welcomeName: 'أهلاً يا {{name}}',
+    todayExpenses: 'مصاريف اليوم',
+    monthExpenses: 'هذا الشهر',
+    activeOrders: 'طلبات قيد الإنجاز',
+    readyOrders: 'جاهزة للتسليم',
+    quickActions: 'ماذا تريدين أن تفعلي؟',
+  },
+  actions: {
+    addExpense: 'إضافة مصروف',
+    addClient: 'إضافة زبونة',
+    addCreation: 'إضافة قطعة',
+    viewOrders: 'عرض الطلبات',
+  },
+  expenses: {
+    title: 'مصاريفي',
+    emptyTitle: 'لا توجد مصاريف بعد',
+    emptyText: 'ستجدين هنا كل ما تشترينه مع المجموع.',
+  },
+  clients: {
+    title: 'زبوناتي',
+    emptyTitle: 'لا توجد زبونات بعد',
+    emptyText: 'ستُحفظ هنا زبوناتك ومقاساتهن.',
+  },
+  creations: {
+    title: 'أعمالي',
+    emptyTitle: 'لا توجد أعمال بعد',
+    emptyText: 'ستُجمع هنا صور كل ما تخيطينه.',
+  },
+  reports: {
+    title: 'تقاريري',
+    emptyTitle: 'لا شيء لعرضه بعد',
+    emptyText: 'ستظهر المجاميع هنا عندما تسجلين المصاريف والطلبات.',
+  },
+  orders: {
+    title: 'طلباتي',
+    emptyTitle: 'لا توجد طلبات بعد',
+    emptyText: 'ستجدين هنا طلبات زبوناتك ومواعيد التسليم.',
+  },
+  comingSoon: {
+    title: 'قريباً',
+    text: 'ما زلنا نخيط هذه الصفحة. ستصل في تحديث قادم.',
+  },
+  settings: {
+    title: 'الإعدادات',
+    language: 'اللغة',
+    languageChanged: 'تم تغيير اللغة',
+    yourName: 'اسمك',
+    yourNameHint: 'يظهر في الصفحة الرئيسية',
+    components: 'عناصر التصميم',
+  },
+  errors: {
+    nameTooLong: 'هذا الاسم طويل جداً',
+    saveFailed: 'لم يتم الحفظ. حاولي مرة أخرى.',
+    loadFailed: 'تعذر التحميل.',
+    startFailed: 'تعذر فتح دفترك. لم تُحذف بياناتك.',
+  },
+  demo: {
+    search: 'بحث',
+    confirmTitle: 'هل تريدين الحذف؟',
+    confirmText: 'لن تتمكني من استرجاعه.',
+    confirm: 'نعم، احذفي',
+  },
+  dates: {
+    months: [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو',
+      'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر',
+    ],
+    weekdays: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    weekdaysShort: ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'],
+    full: '{{weekday}} {{day}} {{month}} {{year}}',
+  },
+};

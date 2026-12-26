@@ -1,0 +1,100 @@
+import type { Translation } from './en';
+
+export const fr: Translation = {
+  tabs: {
+    home: 'Accueil',
+    expenses: 'Dépenses',
+    clients: 'Clientes',
+    creations: 'Créations',
+    reports: 'Bilan',
+  },
+  common: {
+    add: 'Ajouter',
+    back: 'Retour',
+    cancel: 'Annuler',
+    close: 'Fermer',
+    clear: 'Effacer',
+    save: 'Enregistrer',
+    saved: 'Enregistré',
+    loading: 'Un instant…',
+    retry: 'Réessayer',
+    currency: 'DH',
+    chooseDate: 'Choisir une date',
+    previousMonth: 'Mois précédent',
+    nextMonth: 'Mois suivant',
+    today: 'Aujourd’hui',
+  },
+  home: {
+    welcome: 'Bienvenue',
+    welcomeName: 'Bienvenue, {{name}}',
+    todayExpenses: 'Dépensé aujourd’hui',
+    monthExpenses: 'Ce mois-ci',
+    activeOrders: 'Commandes en cours',
+    readyOrders: 'Prêtes à livrer',
+    quickActions: 'Que voulez-vous faire ?',
+  },
+  actions: {
+    addExpense: 'Ajouter une dépense',
+    addClient: 'Ajouter une cliente',
+    addCreation: 'Ajouter une création',
+    viewOrders: 'Voir les commandes',
+  },
+  expenses: {
+    title: 'Mes dépenses',
+    emptyTitle: 'Aucune dépense',
+    emptyText: 'Tous vos achats seront notés ici, avec le total.',
+  },
+  clients: {
+    title: 'Mes clientes',
+    emptyTitle: 'Aucune cliente',
+    emptyText: 'Vos clientes et leurs mesures seront gardées ici.',
+  },
+  creations: {
+    title: 'Mes créations',
+    emptyTitle: 'Aucune création',
+    emptyText: 'Les photos de tout ce que vous cousez seront réunies ici.',
+  },
+  reports: {
+    title: 'Mon bilan',
+    emptyTitle: 'Rien à afficher',
+    emptyText: 'Vos totaux apparaîtront ici dès que vous noterez des dépenses et des commandes.',
+  },
+  orders: {
+    title: 'Mes commandes',
+    emptyTitle: 'Aucune commande',
+    emptyText: 'Les commandes de vos clientes et les dates de livraison seront notées ici.',
+  },
+  comingSoon: {
+    title: 'Bientôt',
+    text: 'Cette page est encore en couture. Elle arrivera dans une prochaine mise à jour.',
+  },
+  settings: {
+    title: 'Réglages',
+    language: 'Langue',
+    languageChanged: 'Langue changée',
+    yourName: 'Votre prénom',
+    yourNameHint: 'Affiché sur la page d’accueil',
+    components: 'Éléments de design',
+  },
+  errors: {
+    nameTooLong: 'Ce nom est trop long',
+    saveFailed: 'Ce n’est pas enregistré. Veuillez réessayer.',
+    loadFailed: 'Le chargement n’a pas marché.',
+    startFailed: 'L’application n’a pas pu ouvrir votre carnet. Vos données ne sont pas supprimées.',
+  },
+  demo: {
+    search: 'Rechercher',
+    confirmTitle: 'Supprimer ?',
+    confirmText: 'Vous ne pourrez pas le récupérer.',
+    confirm: 'Oui, supprimer',
+  },
+  dates: {
+    months: [
+      'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+      'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+    ],
+    weekdays: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+    weekdaysShort: ['di', 'lu', 'ma', 'me', 'je', 've', 'sa'],
+    full: '{{weekday}} {{day}} {{month}} {{year}}',
+  },
+};
