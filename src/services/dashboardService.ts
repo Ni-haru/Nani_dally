@@ -1,11 +1,18 @@
+import type { ExpenseType } from '@/features/expenses/types';
 import type { ExpenseRepository } from '@/repositories/expenseRepository';
 import type { OrderRepository } from '@/repositories/orderRepository';
 import { monthBounds, toDayKey } from '@/utils/date';
 import type { MinorUnits } from '@/utils/money';
 
+export interface SpendingSummary {
+  todayMinor: MinorUnits;
+  monthMinor: MinorUnits;
+}
+
 export interface DashboardSummary {
-  todayExpenses: MinorUnits;
-  monthExpenses: MinorUnits;
+  /** Household spending and tailoring spending are never added together here. */
+  personal: SpendingSummary;
+  business: SpendingSummary;
   activeOrders: number;
   readyOrders: number;
 }
@@ -15,15 +22,16 @@ export function createDashboardService(expenses: ExpenseRepository, orders: Orde
     async getSummary(now: Date): Promise<DashboardSummary> {
       const today = toDayKey(now);
       const month = monthBounds(now);
-      const [todayExpenses, monthExpenses, activeOrders, readyOrders] = await Promise.all([
-        expenses.totalBetween(today, today),
-        expenses.totalBetween(month.from, month.to),
-        orders.countByStatus(['pending', 'in_progress']),
-        orders.countByStatus(['ready']),
-      ]);
-      return { todayExpenses, monthExpenses, activeOrders, readyOrders };
+      const spending = async (type: ExpenseType): Promise<SpendingSummary> => ({
+        todayMinor: await expenses.totalBetween(type, today, today),
+        monthMinor: await expenses.totalBetween(type, month.from, month.to),
+      });
+      return {
+        personal: await spending('personal'),
+        business: await spending('business'),
+        activeOrders: await orders.countByStatus(['pending', 'in_progress']),
+        readyOrders: await orders.countByStatus(['ready']),
+      };
     },
   };
 }
-
-export type DashboardService = ReturnType<typeof createDashboardService>;
