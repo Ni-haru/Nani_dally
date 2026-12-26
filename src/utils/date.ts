@@ -45,3 +45,31 @@ export function monthGrid(year: number, month: number): (Date | null)[][] {
   while (cells.length % 7 !== 0) cells.push(null);
   return Array.from({ length: cells.length / 7 }, (_, row) => cells.slice(row * 7, row * 7 + 7));
 }
+
+export interface DayRange {
+  from: DayKey;
+  to: DayKey;
+}
+
+export type PeriodKind = 'day' | 'week' | 'month' | 'custom';
+
+/** The day, week (from Monday) or month around `date`. */
+export function periodRange(kind: Exclude<PeriodKind, 'custom'>, date: Date): DayRange {
+  if (kind === 'month') return monthBounds(date);
+  if (kind === 'day') return { from: toDayKey(date), to: toDayKey(date) };
+  const monday = date.getDate() - ((date.getDay() + 6) % 7);
+  return {
+    from: toDayKey(new Date(date.getFullYear(), date.getMonth(), monday)),
+    to: toDayKey(new Date(date.getFullYear(), date.getMonth(), monday + 6)),
+  };
+}
+
+export const toTimeKey = (date: Date) => `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+
+/** "26 décembre", with the year only when it is not the current one. */
+export function formatShortDate(key: DayKey, language: Language, now = new Date()): string {
+  const date = fromDayKey(key);
+  const month = translations[language].dates.months[date.getMonth()];
+  const day = language === 'en' ? `${month} ${date.getDate()}` : `${date.getDate()} ${month}`;
+  return date.getFullYear() === now.getFullYear() ? day : `${day} ${date.getFullYear()}`;
+}
