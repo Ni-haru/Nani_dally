@@ -1,4 +1,4 @@
-# Atelier
+# Nina_dally
 
 A digital notebook for a tailor: expenses, clients, measurements, creations and
 orders. It runs on Android and iOS, works without internet, and speaks Darija,
@@ -36,12 +36,19 @@ the computer must be on the same Wi-Fi. If the phone cannot connect, use
 
 ## Install it on a phone
 
-**Android**: on GitHub, open *Actions > Android app > Run workflow*. When it ends,
-download `atelier-apk` from the run, copy the APK to the phone and open it.
+**Android**: open the [latest release](https://github.com/Ni-haru/Tailor_app/releases/latest)
+on the phone, download the APK and open it. Allow the browser to install apps if
+Android asks.
 
-This APK is signed with a test key. To publish on the Play Store, or to be sure
-that later versions install over this one, set up your own signing key first.
-Always make a backup in Settings before you install a new version.
+**New Android version**
+
+1. Raise `version` and `android.versionCode` in `app.json`.
+2. Run *Actions > Android app*, then *Actions > Release* with the number of that run.
+3. Check the draft on the Releases page, then publish it.
+
+The Release step signs the app with the key in the repository secrets
+`SIGNING_KEY` and `SIGNING_PASSWORD`. Keep a private copy of both: phones refuse
+an update signed with another key.
 
 **iPhone**: Apple needs a paid developer account. With one, run
 `npx eas-cli build --platform ios`.

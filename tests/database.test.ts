@@ -31,7 +31,7 @@ describe('migrations', () => {
   });
 
   it('keep existing data when the app is closed, updated and reopened', async () => {
-    const folder = mkdtempSync(join(tmpdir(), 'atelier-'));
+    const folder = mkdtempSync(join(tmpdir(), 'nina_dally-'));
     const path = join(folder, 'test.db');
     try {
       const before = openTestDatabase(path);

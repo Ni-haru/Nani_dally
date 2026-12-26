@@ -13,7 +13,7 @@ const request = <T>(action: IDBRequest<T>) =>
   });
 
 async function store(mode: IDBTransactionMode) {
-  const open = indexedDB.open('atelier-photos', 1);
+  const open = indexedDB.open('nina_dally-photos', 1);
   open.onupgradeneeded = () => open.result.createObjectStore('photos');
   return (await request(open)).transaction('photos', mode).objectStore('photos');
 }

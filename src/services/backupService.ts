@@ -21,7 +21,7 @@ type Row = Record<string, SqlValue>;
 type Data = Partial<Record<(typeof tables)[number], Row[]>>;
 
 interface Manifest {
-  app: 'atelier';
+  app: 'nina_dally';
   backupVersion: number;
   createdAt: string;
   databaseVersion: number;
@@ -64,7 +64,7 @@ function parseManifest(bytes: Uint8Array): Manifest {
   const value = decode(bytes);
   if (
     !isRecord(value) ||
-    value.app !== 'atelier' ||
+    value.app !== 'nina_dally' ||
     !Number.isInteger(value.backupVersion) ||
     !Number.isInteger(value.databaseVersion) ||
     typeof value.createdAt !== 'string' ||
@@ -170,13 +170,13 @@ export function createBackupService(
       const used = await photoNames(db);
       const photos = (await files.listPhotos()).filter(({ name }) => used.has(name));
       const manifest: Manifest = {
-        app: 'atelier',
+        app: 'nina_dally',
         backupVersion: BACKUP_VERSION,
         createdAt: now.toISOString(),
         databaseVersion: migrations.at(-1)?.version ?? 0,
         files: photos,
       };
-      const fileName = `atelier-${toDayKey(now)}.zip`;
+      const fileName = `nina_dally-${toDayKey(now)}.zip`;
       const output = await files.createExport(fileName);
       const zip = createZipWriter(output.write);
       await zip.add('manifest.json', encode(manifest));

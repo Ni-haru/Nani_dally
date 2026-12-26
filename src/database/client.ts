@@ -2,7 +2,7 @@ import { openDatabaseAsync } from 'expo-sqlite';
 
 import type { Database } from './types';
 
-const DATABASE_NAME = 'atelier.db';
+const DATABASE_NAME = 'nina_dally.db';
 
 async function open(name: string): Promise<Database & { close: () => Promise<void> }> {
   const db = await openDatabaseAsync(name);

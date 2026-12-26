@@ -1,6 +1,6 @@
 import type { SecureStorage } from '@/storage/secureStorage';
 
-const KEY = 'atelier.lock';
+const KEY = 'nina_dally.lock';
 const ITERATIONS = 1000;
 const FREE_ATTEMPTS = 5;
 const WAIT_MS = 30_000;

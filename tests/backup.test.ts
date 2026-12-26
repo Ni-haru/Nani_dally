@@ -52,7 +52,7 @@ describe('backup', () => {
   it('moves everything to a new phone, photos included', async () => {
     const old = await filled();
     const { uri, fileName } = await old.services.backup.create(now);
-    expect(fileName).toBe('atelier-2026-02-20.zip');
+    expect(fileName).toBe('nina_dally-2026-02-20.zip');
 
     const next = await setUp();
     const nextId = await next.services.settings.installId();
@@ -111,7 +111,7 @@ describe('backup', () => {
       return new Uint8Array(Buffer.concat(parts));
     };
     const manifest = {
-      app: 'atelier', backupVersion: 1, createdAt: now.toISOString(), databaseVersion: 2, files: [],
+      app: 'nina_dally', backupVersion: 1, createdAt: now.toISOString(), databaseVersion: 2, files: [],
     };
     expect(await attempt(await archive({ 'holiday.txt': 'hello' }))).toBe('notABackup');
     expect(await attempt(await archive({ 'manifest.json': { app: 'other' } }))).toBe('notABackup');
@@ -164,7 +164,7 @@ describe('backup', () => {
     const json = (value: unknown) => new TextEncoder().encode(JSON.stringify(value));
     await zip.add(
       'manifest.json',
-      json({ app: 'atelier', backupVersion: 1, createdAt: at, databaseVersion: 1, files: [] }),
+      json({ app: 'nina_dally', backupVersion: 1, createdAt: at, databaseVersion: 1, files: [] }),
     );
     await zip.add('data.json', json({ expenses: await first.getAll('SELECT * FROM expenses') }));
     await zip.finish();

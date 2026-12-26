@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Atelier",
+    "name": "Nina_dally",
     "slug": "mom-tailor-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,13 +10,13 @@
     "backgroundColor": "#FAF7F1",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.niharu.atelier",
+      "bundleIdentifier": "com.niharu.ninadally",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.niharu.atelier",
+      "package": "com.niharu.ninadally",
       "adaptiveIcon": {
         "backgroundColor": "#632C3B",
         "foregroundImage": "./assets/icons/adaptive-foreground.png",
