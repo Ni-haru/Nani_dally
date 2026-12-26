@@ -1,0 +1,38 @@
+name: Android app
+
+# Started by hand: GitHub > Actions > Android app > Run workflow.
+# The finished APK is attached to the run and installs directly on a phone.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_NO_TELEMETRY: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - run: npm run check
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build the APK
+        working-directory: android
+        # Covers practically every phone sold; leaves out emulators.
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atelier-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

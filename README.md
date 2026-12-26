@@ -20,6 +20,32 @@ the computer must be on the same Wi-Fi. If the phone cannot connect, use
 
 `npm run web` opens a preview in the browser.
 
+## What it does
+
+- **Expenses**: personal and tailoring money are kept apart, each with its own
+  categories, filters and totals. "Everything" combines them.
+- **Clients**: contact details, orders and every set of measurements. New
+  measurements never replace old ones, and two dates can be compared.
+- **Materials**: stock, purchases and average cost.
+- **Creations**: photos, a price calculator, and stock taken automatically.
+- **Orders**: status, delivery date, payments and what is left to pay.
+- **Reports**: totals for any period, exported as PDF or CSV.
+- **Catalog**: a PDF for clients. It never shows costs or profit.
+- **Settings**: language, business profile, Moroccan ryal rate, backup and
+  restore, PIN and fingerprint.
+
+## Install it on a phone
+
+**Android**: on GitHub, open *Actions > Android app > Run workflow*. When it ends,
+download `atelier-apk` from the run, copy the APK to the phone and open it.
+
+This APK is signed with a test key. To publish on the Play Store, or to be sure
+that later versions install over this one, set up your own signing key first.
+Always make a backup in Settings before you install a new version.
+
+**iPhone**: Apple needs a paid developer account. With one, run
+`npx eas-cli build --platform ios`.
+
 ## Check the code
 
 ```bash
@@ -31,16 +57,18 @@ npm run check   # types, lint and tests
 ```
 app/                 Pages. The file path is the page address (Expo Router).
   (tabs)/            Home, Expenses, Clients, Creations, Reports
-  orders/, settings/
+  clients/, creations/, materials/, orders/, expenses/, catalog/, settings/
 src/
   components/        Shared building blocks: buttons, fields, sheets, calendar…
+  features/          Pieces that belong to one subject, and the PDF templates
   hooks/             React helpers used by pages
   theme/             Colours, spacing and fonts
   i18n/locales/      The words of each language, one file per language
   services/          Rules and calculations
   repositories/      Database queries
   database/          Opening the database, and its migrations
-  utils/             Money and dates
+  storage/           Photos, files, sharing and the phone's secure storage
+  utils/             Money, dates and numbers
 tests/               Tests, run on a real SQLite engine
 ```
 
@@ -52,17 +80,9 @@ database. ESLint stops pages and components from skipping a layer.
 - **Money** is stored in centimes, as whole numbers: 12.50 MAD is `1250`.
 - **Database changes** go in a new file in `src/database/migrations`. Never edit a
   migration that a phone has already run, or its data may be lost.
+- **Forms, lists and detail pages** are built from `form.tsx`, `ListScreen` and
+  `DataScreen`. Use them before writing anything new.
 - **New text** is added to `en.ts` first. TypeScript then fails until the other
   three languages have it too.
 - **Layouts** use `start` and `end`, never `left` and `right`, so that they mirror
   themselves in Arabic and Darija.
-
-## Progress
-
-- [x] Phase 1: foundation
-- [ ] Phase 2: expenses
-- [ ] Phase 3: clients and measurements
-- [ ] Phase 4: materials, creations and price calculator
-- [ ] Phase 5: orders and payments
-- [ ] Phase 6: reports, catalogs, backup
-- [ ] Phase 7: security and store builds
