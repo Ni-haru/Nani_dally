@@ -4,13 +4,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useLanguage } from '@/hooks/useLanguage';
 import { translations } from '@/i18n';
-import { colors, radius, spacing, touchTarget } from '@/theme';
+import { colors, radius } from '@/theme';
 import { formatFullDate, fromDayKey, monthGrid, toDayKey, type DayKey } from '@/utils/date';
 
 import { AppText } from './AppText';
 import { Button } from './Button';
-import { Icon } from './Icon';
 import { IconButton } from './IconButton';
+import { PickerBox } from './PickerBox';
 import { Sheet } from './Sheet';
 
 interface DateFieldProps {
@@ -43,18 +43,13 @@ export function DateField({ label, value, onChange }: DateFieldProps) {
   };
 
   return (
-    <View style={styles.field}>
-      <AppText variant="label">{label}</AppText>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${label}, ${formatFullDate(fromDayKey(value), language)}`}
+    <>
+      <PickerBox
+        icon="calendar"
+        label={label}
+        text={formatFullDate(fromDayKey(value), language)}
         onPress={openCalendar}
-        style={({ pressed }) => [styles.input, pressed && styles.pressed]}
-      >
-        <Icon name="calendar" size={22} color="dustyRose" />
-        <AppText style={styles.value}>{formatFullDate(fromDayKey(value), language)}</AppText>
-      </Pressable>
-
+      />
       <Sheet visible={open} title={t('common.chooseDate')} onClose={() => setOpen(false)}>
         <View style={styles.row}>
           <IconButton icon="back" label={t('common.previousMonth')} onPress={() => moveMonth(-1)} />
@@ -106,25 +101,11 @@ export function DateField({ label, value, onChange }: DateFieldProps) {
         ))}
         <Button label={t('common.today')} variant="secondary" onPress={() => choose(today)} />
       </Sheet>
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  field: { gap: spacing.sm },
-  input: {
-    minHeight: touchTarget,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    borderWidth: 1.5,
-    borderColor: colors.beige,
-    borderRadius: radius.md,
-    backgroundColor: colors.white,
-    paddingHorizontal: spacing.lg,
-  },
-  pressed: { borderColor: colors.dustyRose },
-  value: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
   month: { flex: 1 },
   cell: { flex: 1 },

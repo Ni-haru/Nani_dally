@@ -18,5 +18,10 @@ export function Loading() {
 }
 
 const styles = StyleSheet.create({
-  container: { alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.xxl },
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.md,
+    padding: spacing.xxl,
+  },
 });

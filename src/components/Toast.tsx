@@ -28,7 +28,10 @@ export function ToastProvider({ children }: PropsWithChildren) {
   const insets = useSafeAreaInsets();
   const [toast, setToast] = useState<{ message: string; kind: ToastKind } | null>(null);
 
-  const show = useCallback<ShowToast>((message, kind = 'success') => setToast({ message, kind }), []);
+  const show = useCallback<ShowToast>(
+    (message, kind = 'success') => setToast({ message, kind }),
+    [],
+  );
 
   useEffect(() => {
     if (!toast) return;

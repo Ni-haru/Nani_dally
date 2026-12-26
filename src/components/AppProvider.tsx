@@ -14,7 +14,10 @@ import { Platform, StyleSheet } from 'react-native';
 import { initI18n } from '@/i18n';
 import { directionOf, languageFromDevice, type Language } from '@/i18n/languages';
 import { startServices, type Services } from '@/services';
+import type { LockService } from '@/services/lockService';
+import type { AppSettings, Profile } from '@/services/settingsService';
 import { colors } from '@/theme';
+import type { RyalSettings } from '@/utils/money';
 
 import { Button } from './Button';
 import { DirectionView } from './DirectionView';
@@ -22,15 +25,20 @@ import { EmptyState } from './EmptyState';
 
 interface AppContextValue {
   services: Services;
-  ownerName: string;
-  setOwnerName: (name: string) => Promise<void>;
+  lock: LockService;
+  profile: Profile;
+  ryal: RyalSettings;
+  saveProfile: (profile: Profile) => Promise<void>;
+  saveRyal: (ryal: RyalSettings) => Promise<void>;
   setLanguage: (language: Language) => Promise<void>;
+  /** Reads the settings again, after a backup replaced them. */
+  reloadSettings: () => Promise<void>;
 }
 
 type StartState =
   | { status: 'starting' }
   | { status: 'failed'; retryLabel: string; title: string; text: string }
-  | { status: 'ready'; services: Services };
+  | { status: 'ready'; services: Services; lock: LockService };
 
 const AppContext = createContext<AppContextValue | null>(null);
 
@@ -50,25 +58,31 @@ function applyToDocument(language: Language) {
 /** Opens the notebook: database first, then the saved language and name. */
 export function AppProvider({ children }: PropsWithChildren) {
   const [state, setState] = useState<StartState>({ status: 'starting' });
-  const [ownerName, setOwnerNameState] = useState('');
+  const [settings, setSettings] = useState<Pick<AppSettings, 'profile' | 'ryal'> | null>(null);
   const [attempt, setAttempt] = useState(0);
+
+  const loadSettings = useCallback(async (services: Services) => {
+    const saved = await services.settings.load();
+    const language = saved.language ?? languageFromDevice(getLocales()[0]);
+    await initI18n(language);
+    applyToDocument(language);
+    setSettings({ profile: saved.profile, ryal: saved.ryal });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
     const start = async () => {
-      const deviceLanguage = languageFromDevice(getLocales()[0]);
       try {
-        const services = await startServices();
-        const saved = await services.settings.load();
-        const language = saved.language ?? deviceLanguage;
-        await initI18n(language);
+        const { services, lock } = await startServices();
+        await loadSettings(services);
         if (cancelled) return;
-        applyToDocument(language);
-        setOwnerNameState(saved.ownerName);
-        setState({ status: 'ready', services });
+        setState({ status: 'ready', services, lock });
+        services.backup.removeUnusedPhotos().catch((error: unknown) => {
+          console.warn('Could not clean up unused photos', error);
+        });
       } catch (error) {
         console.error('Could not start the app', error);
-        const i18n = await initI18n(deviceLanguage);
+        const i18n = await initI18n(languageFromDevice(getLocales()[0]));
         if (cancelled) return;
         setState({
           status: 'failed',
@@ -82,38 +96,36 @@ export function AppProvider({ children }: PropsWithChildren) {
     return () => {
       cancelled = true;
     };
-  }, [attempt]);
+  }, [attempt, loadSettings]);
 
   useEffect(() => {
     if (state.status !== 'starting') void SplashScreen.hideAsync();
   }, [state.status]);
 
-  const services = state.status === 'ready' ? state.services : null;
-
-  const setLanguage = useCallback(
-    async (language: Language) => {
-      if (!services) return;
-      // Saved first: if saving fails the screen does not pretend it worked.
-      await services.settings.saveLanguage(language);
-      await initI18n(language);
-      applyToDocument(language);
-    },
-    [services],
-  );
-
-  const setOwnerName = useCallback(
-    async (name: string) => {
-      if (!services) return;
-      await services.settings.saveOwnerName(name);
-      setOwnerNameState(name.trim());
-    },
-    [services],
-  );
-
-  const value = useMemo(
-    () => (services ? { services, ownerName, setOwnerName, setLanguage } : null),
-    [services, ownerName, setOwnerName, setLanguage],
-  );
+  const value = useMemo<AppContextValue | null>(() => {
+    if (state.status !== 'ready' || !settings) return null;
+    const { services, lock } = state;
+    return {
+      services,
+      lock,
+      ...settings,
+      // Each one is saved first: if that fails, the screen does not pretend it worked.
+      async saveProfile(profile) {
+        await services.settings.saveProfile(profile);
+        setSettings((current) => current && { ...current, profile });
+      },
+      async saveRyal(ryal) {
+        await services.settings.saveRyal(ryal);
+        setSettings((current) => current && { ...current, ryal });
+      },
+      async setLanguage(language) {
+        await services.settings.saveLanguage(language);
+        await initI18n(language);
+        applyToDocument(language);
+      },
+      reloadSettings: () => loadSettings(services),
+    };
+  }, [state, settings, loadSettings]);
 
   if (state.status === 'failed') {
     return (

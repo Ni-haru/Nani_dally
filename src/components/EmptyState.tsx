@@ -6,7 +6,7 @@ import { colors, radius, spacing } from '@/theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 
-interface EmptyStateProps {
+export interface EmptyStateProps {
   icon: IconName;
   title: string;
   text: string;

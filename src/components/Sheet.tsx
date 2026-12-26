@@ -8,6 +8,7 @@ import { colors, maxContentWidth, radius, spacing } from '@/theme';
 import { AppText } from './AppText';
 import { DirectionView } from './DirectionView';
 import { IconButton } from './IconButton';
+import { useLocked } from './LockGate';
 
 interface SheetProps {
   visible: boolean;
@@ -19,8 +20,9 @@ interface SheetProps {
 export function Sheet({ visible, title, onClose, children }: PropsWithChildren<SheetProps>) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const locked = useLocked();
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+    <Modal visible={visible && !locked} transparent animationType="fade" onRequestClose={onClose}>
       <DirectionView style={styles.root}>
         {/* The title bar already has a close button, so readers can skip this one. */}
         <Pressable

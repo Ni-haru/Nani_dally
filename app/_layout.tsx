@@ -6,6 +6,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppProvider } from '@/components/AppProvider';
 import { DirectionView } from '@/components/DirectionView';
+import { LockGate } from '@/components/LockGate';
 import { ToastProvider } from '@/components/Toast';
 import { useAppFonts } from '@/hooks/useAppFonts';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -36,7 +37,9 @@ function Localized({ children }: PropsWithChildren) {
   return (
     <LocaleProvider direction={direction}>
       <DirectionView style={styles.fill}>
-        <ToastProvider>{children}</ToastProvider>
+        <ToastProvider>
+          <LockGate>{children}</LockGate>
+        </ToastProvider>
       </DirectionView>
     </LocaleProvider>
   );

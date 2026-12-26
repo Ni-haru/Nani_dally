@@ -7,13 +7,13 @@ import { colors, radius, spacing, textStyle, touchTarget } from '@/theme';
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
 
-interface SearchBarProps {
+export interface SearchBarProps {
   value: string;
-  onChangeText: (value: string) => void;
+  onChange: (value: string) => void;
   placeholder: string;
 }
 
-export function SearchBar({ value, onChangeText, placeholder }: SearchBarProps) {
+export function SearchBar({ value, onChange, placeholder }: SearchBarProps) {
   const { t } = useTranslation();
   const { isRTL } = useLanguage();
   const { fontFamily, fontSize } = textStyle('body', isRTL);
@@ -23,7 +23,7 @@ export function SearchBar({ value, onChangeText, placeholder }: SearchBarProps) 
       <TextInput
         accessibilityLabel={placeholder}
         value={value}
-        onChangeText={onChangeText}
+        onChangeText={onChange}
         placeholder={placeholder}
         placeholderTextColor={colors.textSecondary}
         selectionColor={colors.dustyRose}
@@ -32,7 +32,7 @@ export function SearchBar({ value, onChangeText, placeholder }: SearchBarProps) 
         style={[styles.input, { fontFamily, fontSize, textAlign: 'start' }]}
       />
       {value ? (
-        <IconButton icon="x" label={t('common.clear')} onPress={() => onChangeText('')} />
+        <IconButton icon="x" label={t('common.clear')} onPress={() => onChange('')} />
       ) : null}
     </View>
   );
