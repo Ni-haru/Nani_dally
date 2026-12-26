@@ -4,7 +4,21 @@ A digital notebook for a tailor: expenses, clients, measurements, creations and
 orders. It runs on Android and iOS, works without internet, and speaks Darija,
 Arabic, French and English.
 
-## Run it on a phone
+> This app is a gift for my mom, because IT is built to help the people we love. ❤️
+
+## Install it
+
+**Android**: [download the app](https://github.com/Ni-haru/Nani_dally/releases/latest)
+on the phone. Tap the `.apk` file, open it, and allow the browser to install apps
+if Android asks.
+
+**iPhone**: Apple needs a paid developer account. With one, run
+`npx eas-cli build --platform ios`.
+
+Everything stays on the phone: there is no account and no server. Make a backup in
+Settings regularly.
+
+## Run it from the code
 
 You need [Node.js](https://nodejs.org) 22.13 or newer, and the **Expo Go** app
 from the Play Store or App Store.
@@ -34,13 +48,7 @@ the computer must be on the same Wi-Fi. If the phone cannot connect, use
 - **Settings**: language, business profile, Moroccan ryal rate, backup and
   restore, PIN and fingerprint.
 
-## Install it on a phone
-
-**Android**: open the [latest release](https://github.com/Ni-haru/Tailor_app/releases/latest)
-on the phone, download the APK and open it. Allow the browser to install apps if
-Android asks.
-
-**New Android version**
+## Publish a new version
 
 1. Raise `version` and `android.versionCode` in `app.json`.
 2. Run *Actions > Android app*, then *Actions > Release* with the number of that run.
@@ -49,9 +57,6 @@ Android asks.
 The Release step signs the app with the key in the repository secrets
 `SIGNING_KEY` and `SIGNING_PASSWORD`. Keep a private copy of both: phones refuse
 an update signed with another key.
-
-**iPhone**: Apple needs a paid developer account. With one, run
-`npx eas-cli build --platform ios`.
 
 ## Check the code
 
