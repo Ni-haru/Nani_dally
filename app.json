@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Atelier",
+    "slug": "mom-tailor-app",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icons/icon.png",
+    "scheme": "momtailorapp",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FAF7F1",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.niharu.atelier"
+    },
+    "android": {
+      "package": "com.niharu.atelier",
+      "adaptiveIcon": {
+        "backgroundColor": "#632C3B",
+        "foregroundImage": "./assets/icons/adaptive-foreground.png",
+        "monochromeImage": "./assets/icons/adaptive-foreground.png"
+      }
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/icons/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      ["expo-localization", { "supportsRTL": false }],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#632C3B",
+          "image": "./assets/icons/splash.png",
+          "imageWidth": 160
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
