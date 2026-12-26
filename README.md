@@ -98,3 +98,9 @@ database. ESLint stops pages and components from skipping a layer.
   three languages have it too.
 - **Layouts** use `start` and `end`, never `left` and `right`, so that they mirror
   themselves in Arabic and Darija.
+
+## Author
+
+Idea and creation: **Nihal Baidaoui** ([@Ni-haru](https://github.com/Ni-haru)).
+Released under the [MIT License](LICENSE): anyone may reuse the code if they keep
+this name with it.
