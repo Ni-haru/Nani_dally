@@ -33,6 +33,6 @@ jobs:
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
       - uses: actions/upload-artifact@v4
         with:
-          name: atelier-apk
+          name: nina_dally-apk
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
