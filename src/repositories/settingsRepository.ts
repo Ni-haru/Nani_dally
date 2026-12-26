@@ -1,6 +1,15 @@
 import type { Database } from '@/database/types';
 
-export type SettingKey = 'language' | 'ownerName';
+export type SettingKey =
+  | 'language'
+  | 'ownerName'
+  | 'businessName'
+  | 'businessPhone'
+  | 'businessAddress'
+  | 'ryalShown'
+  | 'ryalRate'
+  | 'installId'
+  | 'lastBackupOn';
 
 export function createSettingsRepository(db: Database) {
   return {
