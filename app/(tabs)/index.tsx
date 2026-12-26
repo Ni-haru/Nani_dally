@@ -1,34 +1,36 @@
 import { useRouter } from 'expo-router';
+import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ActionTile } from '@/components/ActionTile';
 import { useApp } from '@/components/AppProvider';
 import { AppText } from '@/components/AppText';
-import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
 import { Icon, type IconName } from '@/components/Icon';
 import { IconButton } from '@/components/IconButton';
-import { Loading } from '@/components/Loading';
+import { Loaded } from '@/components/Loaded';
 import { Screen } from '@/components/Screen';
+import { Section } from '@/components/Section';
 import { StitchedCard } from '@/components/StitchedCard';
-import { useDashboard } from '@/hooks/useDashboard';
 import { useLanguage } from '@/hooks/useLanguage';
-import type { DashboardSummary } from '@/services/dashboardService';
-import { colors, spacing } from '@/theme';
+import { useLoad } from '@/hooks/useLoad';
+import { useFormat } from '@/hooks/useFormat';
+import type { DashboardSummary, SpendingSummary } from '@/services/dashboardService';
+import { colors, radius, spacing } from '@/theme';
 import { formatFullDate } from '@/utils/date';
-import { formatMoney } from '@/utils/money';
 
 export default function HomeScreen() {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const { ownerName } = useApp();
+  const { profile, services } = useApp();
   const router = useRouter();
-  const { summary, failed, reload } = useDashboard();
+  const summary = useLoad(useCallback(() => services.dashboard.getSummary(new Date()), [services]));
 
   return (
     <Screen
-      title={ownerName ? t('home.welcomeName', { name: ownerName }) : t('home.welcome')}
+      title={
+        profile.ownerName ? t('home.welcomeName', { name: profile.ownerName }) : t('home.welcome')
+      }
       subtitle={formatFullDate(new Date(), language)}
       action={
         <IconButton
@@ -38,78 +40,122 @@ export default function HomeScreen() {
         />
       }
     >
-      {failed ? (
-        <Card style={styles.gap}>
-          <AppText>{t('errors.loadFailed')}</AppText>
-          <Button label={t('common.retry')} onPress={() => void reload()} />
-        </Card>
-      ) : summary ? (
-        <Summary summary={summary} />
-      ) : (
-        <Loading />
-      )}
+      <Loaded state={summary}>{(data) => <Summary summary={data} />}</Loaded>
 
-      <AppText variant="heading" accessibilityRole="header" style={styles.section}>
-        {t('home.quickActions')}
-      </AppText>
-      <View style={styles.tiles}>
-        <ActionTile
-          icon="shopping-basket"
-          label={t('actions.addExpense')}
-          onPress={() => router.push('/coming-soon?page=addExpense')}
-        />
-        <ActionTile
-          icon="user-plus"
-          label={t('actions.addClient')}
-          onPress={() => router.push('/coming-soon?page=addClient')}
-        />
-        <ActionTile
-          icon="scissors"
-          label={t('actions.addCreation')}
-          onPress={() => router.push('/coming-soon?page=addCreation')}
-        />
-        <ActionTile
-          icon="clipboard-list"
-          label={t('actions.viewOrders')}
-          onPress={() => router.push('/orders')}
-        />
-      </View>
+      <Section title={t('home.quickActions')}>
+        <View style={styles.tiles}>
+          <ActionTile
+            icon="shopping-basket"
+            label={t('expenses.add')}
+            onPress={() => router.push('/expenses/edit')}
+          />
+          <ActionTile
+            icon="user-plus"
+            label={t('clients.add')}
+            onPress={() => router.push('/clients/edit')}
+          />
+          <ActionTile
+            icon="scissors"
+            label={t('creations.add')}
+            onPress={() => router.push('/creations/edit')}
+          />
+          <ActionTile
+            icon="clipboard-list"
+            label={t('orders.view')}
+            onPress={() => router.push('/orders')}
+          />
+        </View>
+      </Section>
     </Screen>
   );
 }
 
 function Summary({ summary }: { summary: DashboardSummary }) {
   const { t } = useTranslation();
-  const { language } = useLanguage();
+  const router = useRouter();
   return (
     <>
       <StitchedCard>
-        <AppText variant="label" color="beige">
-          {t('home.todayExpenses')}
-        </AppText>
-        <AppText variant="amount" color="white" adjustsFontSizeToFit numberOfLines={1}>
-          {formatMoney(summary.todayExpenses, language)}
-        </AppText>
-        <View style={styles.month}>
-          <AppText color="beige" style={styles.flex}>
-            {t('home.monthExpenses')}
-          </AppText>
-          <AppText variant="heading" color="white">
-            {formatMoney(summary.monthExpenses, language)}
-          </AppText>
-        </View>
+        <Spending title={t('home.personalToday')} spending={summary.personal} />
       </StitchedCard>
+      <View style={styles.business}>
+        <Spending title={t('home.businessToday')} spending={summary.business} light />
+      </View>
       <View style={styles.tiles}>
-        <OrderCount icon="spool" count={summary.activeOrders} label={t('home.activeOrders')} />
-        <OrderCount icon="package-check" count={summary.readyOrders} label={t('home.readyOrders')} />
+        <OrderCount
+          icon="spool"
+          count={summary.activeOrders}
+          label={t('home.activeOrders')}
+          onPress={() => router.push('/orders?show=active')}
+        />
+        <OrderCount
+          icon="package-check"
+          count={summary.readyOrders}
+          label={t('home.readyOrders')}
+          onPress={() => router.push('/orders?show=ready')}
+        />
       </View>
     </>
   );
 }
 
-function OrderCount({ icon, count, label }: { icon: IconName; count: number; label: string }) {
+interface SpendingProps {
+  title: string;
+  spending: SpendingSummary;
+  /** On a light card instead of the burgundy one. */
+  light?: boolean;
+}
+
+function Spending({ title, spending, light = false }: SpendingProps) {
+  const { t } = useTranslation();
+  const { money, ryal } = useFormat();
+  const main = light ? 'burgundy' : 'white';
+  const soft = light ? 'brown' : 'beige';
+  const todayRyal = ryal(spending.todayMinor);
+  const monthRyal = ryal(spending.monthMinor);
   return (
-    <Card style={styles.count}>
+    <>
+      <AppText variant="label" color={soft}>
+        {title}
+      </AppText>
+      <AppText
+        variant={light ? 'title' : 'amount'}
+        color={main}
+        adjustsFontSizeToFit
+        numberOfLines={1}
+      >
+        {money(spending.todayMinor)}
+      </AppText>
+      {todayRyal ? <AppText color={soft}>{todayRyal}</AppText> : null}
+      <View style={[styles.month, light && styles.monthLight]}>
+        <AppText color={soft} style={styles.flex}>
+          {t('home.monthExpenses')}
+        </AppText>
+        <View>
+          <AppText variant="heading" color={main} align="end">
+            {money(spending.monthMinor)}
+          </AppText>
+          {monthRyal ? (
+            <AppText variant="caption" color={soft} align="end">
+              {monthRyal}
+            </AppText>
+          ) : null}
+        </View>
+      </View>
+    </>
+  );
+}
+
+interface OrderCountProps {
+  icon: IconName;
+  count: number;
+  label: string;
+  onPress: () => void;
+}
+
+function OrderCount({ icon, count, label, onPress }: OrderCountProps) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={styles.count}>
       <View style={styles.countRow}>
         <AppText variant="amount" color="burgundy" style={styles.flex}>
           {count}
@@ -117,16 +163,23 @@ function OrderCount({ icon, count, label }: { icon: IconName; count: number; lab
         <Icon name={icon} size={28} color="dustyRose" />
       </View>
       <AppText>{label}</AppText>
-    </Card>
+    </Pressable>
   );
 }
 
+const card = {
+  backgroundColor: colors.white,
+  borderRadius: radius.lg,
+  borderWidth: 1,
+  borderColor: colors.beige,
+  padding: spacing.lg,
+} as const;
+
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  gap: { gap: spacing.md },
-  section: { marginTop: spacing.sm },
+  business: { ...card, paddingHorizontal: spacing.xl },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  count: { flexGrow: 1, flexBasis: '45%' },
+  count: { ...card, flexGrow: 1, flexBasis: '45%' },
   countRow: { flexDirection: 'row', alignItems: 'center' },
   month: {
     flexDirection: 'row',
@@ -137,4 +190,5 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.burgundyLight,
   },
+  monthLight: { borderTopColor: colors.beige },
 });
