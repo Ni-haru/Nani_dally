@@ -1,6 +1,6 @@
 {
   "name": "mom-tailor-app",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/dm-sans": "^0.4.2",
@@ -10,11 +10,21 @@
     "@hookform/resolvers": "^7.0.29",
     "@react-native-vector-icons/lucide": "^14.0.2",
     "expo": "~58.1.5",
+    "expo-asset": "~58.0.21",
     "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
+    "expo-document-picker": "~58.0.5",
+    "expo-file-system": "~58.0.18",
     "expo-font": "~58.0.12",
+    "expo-image-manipulator": "~58.0.16",
+    "expo-image-picker": "~58.0.10",
     "expo-linking": "~58.0.18",
+    "expo-local-authentication": "~58.0.3",
     "expo-localization": "~58.0.5",
+    "expo-print": "~58.0.9",
     "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-sharing": "~58.0.25",
     "expo-splash-screen": "~58.0.16",
     "expo-sqlite": "~58.0.20",
     "expo-status-bar": "~58.0.6",
@@ -52,6 +62,9 @@
   "private": true,
   "jest": {
     "preset": "jest-expo",
+    "setupFilesAfterEnv": [
+      "<rootDir>/tests/setup.ts"
+    ],
     "testMatch": [
       "<rootDir>/tests/**/*.test.ts?(x)"
     ],

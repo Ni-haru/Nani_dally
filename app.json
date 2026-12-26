@@ -2,7 +2,7 @@
   "expo": {
     "name": "Atelier",
     "slug": "mom-tailor-app",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icons/icon.png",
     "scheme": "momtailorapp",
@@ -10,7 +10,10 @@
     "backgroundColor": "#FAF7F1",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.niharu.atelier"
+      "bundleIdentifier": "com.niharu.atelier",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.niharu.atelier",
@@ -18,7 +21,12 @@
         "backgroundColor": "#632C3B",
         "foregroundImage": "./assets/icons/adaptive-foreground.png",
         "monochromeImage": "./assets/icons/adaptive-foreground.png"
-      }
+      },
+      "allowBackup": false,
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "output": "single",
@@ -27,13 +35,36 @@
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      ["expo-localization", { "supportsRTL": false }],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": false
+        }
+      ],
       [
         "expo-splash-screen",
         {
           "backgroundColor": "#632C3B",
           "image": "./assets/icons/splash.png",
           "imageWidth": 160
+        }
+      ],
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-asset",
+      "expo-document-picker",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Take photos of your creations, fabrics and receipts.",
+          "photosPermission": "Add photos of your creations, fabrics and receipts.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Open your notebook with Face ID instead of your PIN."
         }
       ]
     ],
